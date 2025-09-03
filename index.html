@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zomato Admin Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+      background-color: #f4f4f4;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background-color: #e23744;
+      color: white;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      height: 100vh;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 30px;
+    }
+
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      margin: 15px 0;
+      display: block;
+      transition: 0.2s;
+    }
+
+    .sidebar a:hover {
+      background-color: #c62835;
+      padding-left: 10px;
+    }
+
+    /* Main content */
+    .main {
+      margin-left: 220px;
+      padding: 20px;
+      flex-grow: 1;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .search-box input {
+      padding: 8px 12px;
+      border: 1px solid #ccc;
+      border-radius: 20px;
+    }
+
+    .user {
+      background-color: #e23744;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 20px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .card p {
+      font-size: 1.2em;
+      font-weight: bold;
+      color: #e23744;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        justify-content: space-around;
+      }
+
+      .main {
+        margin-left: 0;
+        margin-top: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Zomato Admin</h2>
+    <a href="#">Dashboard</a>
+    <a href="#">Orders</a>
+    <a href="#">Restaurants</a>
+    <a href="#">Users</a>
+    <a href="#">Reports</a>
+    <a href="#">Settings</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <div class="topbar">
+      <div class="search-box">
+        <input type="text" placeholder="Search...">
+      </div>
+      <div class="user">Admin</div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Total Orders</h3>
+        <p id="orders">1240</p>
+      </div>
+      <div class="card">
+        <h3>New Users</h3>
+        <p id="users">320</p>
+      </div>
+      <div class="card">
+        <h3>Restaurants</h3>
+        <p id="restaurants">85</p>
+      </div>
+      <div class="card">
+        <h3>Revenue</h3>
+        <p id="revenue">₹1,20,000</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // You can fetch real data here later. This is a simple placeholder.
+    const stats = {
+      orders: 1240,
+      users: 320,
+      restaurants: 85,
+      revenue: 120000
+    };
+
+    function formatCurrency(amount) {
+      return "₹" + amount.toLocaleString('en-IN');
+    }
+
+    document.getElementById("orders").textContent = stats.orders;
+    document.getElementById("users").textContent = stats.users;
+    document.getElementById("restaurants").textContent = stats.restaurants;
+    document.getElementById("revenue").textContent = formatCurrency(stats.revenue);
+  </script>
+
+</body>
+</html>
